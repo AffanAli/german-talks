@@ -1,0 +1,104 @@
+================================================================================
+GERMAN LEARNING APP - DATA PIPELINE NOTES
+================================================================================
+
+PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+This pipeline processes German Wiktionary dumps to extract vocabulary data.
+Processing time: Several minutes to hours (large XML dump ~800MB compressed)
+Result: Clean, structured JSON data for Flutter app consumption
+
+
+DATA STRUCTURE EXAMPLE
+--------------------------------------------------------------------------------
+{
+  "id": 42,
+  "word": "gehen",
+  "level": "A1",
+  "pos": "verb",
+  "english": ["go", "walk"],
+  "ipa": "ˈɡeːən"
+}
+
+Notes:
+  - IPA: International Phonetic Alphabet (pronunciation guide)
+  - pos: Part of speech (verb, noun, adjective, etc.)
+  - level: CEFR language proficiency level (A1-C2)
+
+
+ARCHITECTURE BENEFITS
+--------------------------------------------------------------------------------
+✓ Python never ships with the app (build-time only)
+✓ Flutter only consumes clean JSON (no heavy processing on device)
+✓ Easy CI/CD integration (python scripts → commit data → flutter build)
+✓ Scales when you add AI models later (ML/NLP features)
+✓ Separation of concerns (data processing vs app logic)
+
+
+PYTHON VERSION REQUIREMENT
+--------------------------------------------------------------------------------
+Required: Python 3.10.x
+WARNING: Do NOT use Python 3.12 for this pipeline
+Reason: Dependency compatibility issues with XML processing libraries
+
+
+WIKTIONARY DATA UPDATE STRATEGY
+--------------------------------------------------------------------------------
+Realistic Update Frequency:
+  → Once every 6-12 months is sufficient
+  → Vocabulary for A1-B2 levels is very stable
+  → Wiktionary updates mostly add:
+      • Rare/uncommon words
+      • Modern slang terms
+      • Technical/domain-specific terms
+
+When You SHOULD Update:
+  ✓ You want better example sentences
+  ✓ You add C1/C2 level support
+  ✓ You improve IPA pronunciation extraction
+  ✓ You add word frequency ranking
+  ✓ Major improvements to parsing logic
+
+
+CONDA ENVIRONMENT MANAGEMENT
+--------------------------------------------------------------------------------
+
+Create New Environment:
+  conda create -n german-learning python=3.10
+
+Activate Environment:
+  conda activate german-learning
+
+Deactivate Environment:
+  conda deactivate
+
+List All Environments:
+  conda env list
+  conda info --envs
+
+
+Update Packages:
+  conda update --all  # Update all packages
+  conda update conda  # Update conda itself
+
+Export Environment:
+  conda env export > environment.yml
+  conda env export --no-builds > environment.yml  # Without build specs
+  conda list --export > requirements.txt  # pip-style format
+
+Create from Environment File:
+  conda env create -f environment.yml
+
+Remove Environment:
+  conda env remove -n german-learning
+  conda remove --name german-learning --all
+
+Clean Unused Files:
+  conda clean --all
+  conda clean -p  # Remove unused packages
+  conda clean -t  # Remove cached tarballs
+
+Environment Information:
+  conda info
+  conda config --show
+

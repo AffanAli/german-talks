@@ -1,0 +1,5 @@
+wiktextract>=1.99.7
+wikitextprocessor>=0.4.96
+lxml>=4.9.0
+tqdm>=4.65.0
+rapidfuzz>=2.15.1
